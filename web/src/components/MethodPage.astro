@@ -163,7 +163,7 @@ const weatherText = dict.methodPage.weatherTemplate.replace('{weather_effect_ran
 // Compute known_limits (every product & horizon whose reliability status != 'calibrated')
 const nonCalibratedRows = resultsRows.filter((r) => r.reliabilityStatus !== 'calibrated');
 
-const githubUrl = 'https://github.com/benin-agromarket/benin-agromarket';
+const githubUrl = 'https://github.com/codjiabrian44-cpu/benin-agromarket';
 const s7BodyParts = dict.methodPage.s7BodyTemplate.split('{github_url}');
 const s9Body = dict.methodPage.s9BodyTemplate
   .replace('{as_of_date}', dict.home.hero.asOfDateFormatted)

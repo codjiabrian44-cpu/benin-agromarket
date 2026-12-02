@@ -30,6 +30,63 @@ const ogImageUrl = new URL(withBase('/og-image.png', baseUrl), siteOrigin).toStr
 const frauncesUrl = withBase('/fonts/fraunces-latin-wght-normal.woff2', baseUrl);
 const instrumentUrl = withBase('/fonts/instrument-sans-latin-wght-normal.woff2', baseUrl);
 const faviconUrl = withBase('/favicon.svg', baseUrl);
+const githubRepoUrl = 'https://github.com/codjiabrian44-cpu/benin-agromarket';
+const homeCanonicalUrl = new URL(locale === 'fr' ? frRoutes.home : enRoutes.home, siteOrigin).toString();
+
+const structuredData =
+  currentNav === '404'
+    ? null
+    : {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'WebSite',
+            '@id': `${homeCanonicalUrl}#website`,
+            name: dict.meta.siteName,
+            alternateName: locale === 'fr' ? 'Benin AgroMarket' : 'Bénin AgroMarket',
+            url: homeCanonicalUrl,
+            inLanguage: dict.lang,
+            description: dict.meta.homeDescription,
+          },
+          {
+            '@type': currentNav === 'home' ? 'Dataset' : 'WebPage',
+            name: title,
+            description,
+            url: canonicalUrl,
+            inLanguage: dict.lang,
+            isPartOf: { '@id': `${homeCanonicalUrl}#website` },
+            ...(currentNav === 'home'
+              ? {
+                  keywords:
+                    locale === 'fr'
+                      ? [
+                          'Bénin AgroMarket',
+                          'prix agricoles Bénin',
+                          'prix maïs blanc Bénin',
+                          'prix tomate Bénin',
+                          'prix igname blanche Bénin',
+                          'marchés agricoles Bénin',
+                          'prévisions prix alimentaires Bénin',
+                        ]
+                      : [
+                          'Benin AgroMarket',
+                          'Benin food prices',
+                          'Benin white maize price',
+                          'Benin tomato price',
+                          'Benin white yam price',
+                          'Benin agricultural markets',
+                          'food price forecasts Benin',
+                        ],
+                  spatialCoverage: {
+                    '@type': 'Place',
+                    name: locale === 'fr' ? 'Bénin' : 'Benin',
+                  },
+                  sameAs: githubRepoUrl,
+                }
+              : {}),
+          },
+        ],
+      };
 
 const fontFaceCss = `
 @font-face {
@@ -58,6 +115,8 @@ const fontFaceCss = `
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="author" content={dict.meta.siteName} />
+    <meta name="robots" content={currentNav === '404' ? 'noindex, nofollow' : 'index, follow'} />
     {
       currentNav !== '404' && (
         <>
@@ -85,6 +144,11 @@ const fontFaceCss = `
     <link rel="preload" href={frauncesUrl} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={instrumentUrl} as="font" type="font/woff2" crossorigin />
     <style set:html={fontFaceCss}></style>
+    {
+      structuredData && (
+        <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+      )
+    }
   </head>
   <body>
     <a href="#main-content" class="skip-link">{dict.nav.skipToContent}</a>
@@ -178,7 +242,7 @@ const fontFaceCss = `
             </li>
             <li>
               <a
-                href="https://github.com/benin-agromarket/benin-agromarket"
+                href={githubRepoUrl}
                 class="footer-link"
                 rel="noopener noreferrer"
               >

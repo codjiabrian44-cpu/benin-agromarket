@@ -14,11 +14,13 @@ export const GET: APIRoute = ({ site }) => {
     { fr: fr.method, en: en.method },
   ];
 
+  const lastmod = new Date().toISOString().slice(0, 10);
+
   const urlsXml = pairs
     .flatMap((pair) => {
       const frHref = new URL(pair.fr, origin).toString();
       const enHref = new URL(pair.en, origin).toString();
-      const altLinks = `    <xhtml:link rel="alternate" hreflang="fr" href="${frHref}" />\n    <xhtml:link rel="alternate" hreflang="en" href="${enHref}" />\n    <xhtml:link rel="alternate" hreflang="x-default" href="${frHref}" />`;
+      const altLinks = `    <lastmod>${lastmod}</lastmod>\n    <xhtml:link rel="alternate" hreflang="fr" href="${frHref}" />\n    <xhtml:link rel="alternate" hreflang="en" href="${enHref}" />\n    <xhtml:link rel="alternate" hreflang="x-default" href="${frHref}" />`;
       return [
         `  <url>\n    <loc>${frHref}</loc>\n${altLinks}\n  </url>`,
         `  <url>\n    <loc>${enHref}</loc>\n${altLinks}\n  </url>`,
